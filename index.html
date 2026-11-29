@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brew &amp; Crumb – Fresh coffee and bakes, every morning</title>
+<meta name="description" content="Neighbourhood café serving specialty coffee and fresh-baked goods daily.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#17302b;--pine2:#244840;--stone:#eaf0e4;--paper:#fff;--brass:#d9822b;--ink:#1c2422;--mute:#5b6764;--line:#d6dcd8;--r:6px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;color:var(--pine)}
+h1{font-size:clamp(2.4rem,6vw,4.2rem)}h2{font-size:clamp(1.7rem,3.5vw,2.5rem);margin-bottom:.6rem}h3{font-size:1.25rem;margin-bottom:.3rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+section{padding:72px 0}
+.alt{background:var(--stone)}
+.lead{color:var(--mute);max-width:60ch;margin-bottom:32px}
+.btn{display:inline-block;background:var(--brass);color:#1b1405;font-weight:700;padding:13px 24px;border:0;border-radius:var(--r);text-decoration:none;cursor:pointer;font:700 1rem 'DM Sans'}
+.btn.ghost{background:none;border:2px solid currentColor;color:#fff}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.alt .card{border-color:transparent}
+/* header */
+header{position:sticky;top:0;z-index:9;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:700 1.4rem Fraunces,serif;color:var(--pine);text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none;padding:0}
+nav a{text-decoration:none;font-weight:500;font-size:.95rem}nav a:hover{color:var(--brass)}
+#menu{display:none;background:none;border:1px solid var(--line);border-radius:var(--r);padding:6px 12px;font-size:1rem}
+@media(max-width:860px){#menu{display:block}nav ul{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--line)}nav ul.open{display:flex}}
+/* hero */
+.hero{background:var(--pine);color:#fff;padding:64px 0}
+.hero h1{color:#fff;margin-bottom:18px}
+.hero .wrap{display:grid;gap:40px;grid-template-columns:1.1fr .9fr;align-items:center}
+.hero p{color:#cfdad6;max-width:46ch;margin-bottom:26px}
+.hero .btn+.btn{margin-left:10px}
+.board{background:#0f211d;border-radius:10px;padding:26px;color:#e8efe3}.board h3{color:#fff;margin-bottom:12px}.board li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed #3a6157;list-style:none}.board ul{padding:0}.board b{color:var(--brass)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+/* stats */
+.stat b{display:block;font:700 2.6rem Fraunces,serif;color:var(--pine)}
+.stat span{color:var(--mute)}
+/* about */
+.two{display:grid;gap:40px;grid-template-columns:1fr 1fr}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.mv{border-left:4px solid var(--brass);padding-left:18px;margin-bottom:22px}
+/* services/products */
+.tag{display:inline-block;font-size:.8rem;color:var(--pine);background:var(--stone);padding:2px 10px;border-radius:99px;margin-top:8px}
+/* testimonials */
+blockquote{font:500 1.05rem/1.6 Fraunces,serif;color:var(--pine);margin-bottom:14px}
+.who{font-size:.9rem;color:var(--mute)}
+/* team */
+.av{width:64px;height:64px;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center;font:700 1.3rem Fraunces,serif;margin-bottom:12px}
+/* pricing */
+.price{font:700 2.2rem Fraunces,serif;color:var(--pine);margin:8px 0}
+.price small{font:400 .95rem 'DM Sans';color:var(--mute)}
+.card ul{padding-left:18px;color:var(--mute);margin:12px 0 20px}
+.pop{border:2px solid var(--brass)}
+.pop .btn,.card .btn{width:100%;text-align:center}
+/* faq */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--brass)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin-top:10px;max-width:70ch}
+/* forms */
+form{display:grid;gap:14px}
+label{font-weight:500;font-size:.92rem;display:grid;gap:5px}
+input,textarea,select{font:inherit;padding:12px;border:1px solid #aab4b0;border-radius:var(--r);width:100%;background:#fff}
+.msg{color:#176b3a;font-weight:500;min-height:1.4em}
+.news{background:var(--pine);color:#fff;padding:48px 0}
+.news h2{color:#fff}.news form{grid-template-columns:1fr auto;max-width:520px}
+@media(max-width:520px){.news form{grid-template-columns:1fr}}
+iframe{width:100%;height:320px;border:0;border-radius:var(--r);margin-top:20px}
+footer{background:#0f211d;color:#b9c7c2;padding:48px 0 24px;font-size:.93rem}
+footer h3{color:#fff;font-size:1.05rem}footer ul{list-style:none;padding:0}footer li{margin:6px 0}footer a{text-decoration:none}footer a:hover{color:#fff}
+.copy{border-top:1px solid #2a3f39;margin-top:28px;padding-top:18px;text-align:center}
+.reveal{opacity:0;transform:translateY(14px);transition:.6s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#top">Brew &amp; Crumb</a>
+<button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<nav aria-label="Main"><ul id="links">
+<li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#products">Menu</a></li><li><a href="#pricing">Plans</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li>
+</ul></nav></div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<div><h1>Fresh coffee. Warm bakes. Your corner café.</h1>
+<p>Brew &amp; Crumb roasts its beans weekly and bakes every morning at 6am. Come in to work, meet friends, or grab something on the way.</p>
+<a class="btn" href="#contact">Reserve a table</a><a class="btn ghost" href="#products">See the menu</a></div>
+<div class="board" role="img" aria-label="Sample menu board"><h3>Today's favourites</h3><ul>
+<li><span>Cappuccino</span><b>₹160</b></li><li><span>Cold brew</span><b>₹190</b></li><li><span>Butter croissant</span><b>₹120</b></li><li><span>Blueberry muffin</span><b>₹110</b></li><li><span>Paneer sourdough sandwich</span><b>₹240</b></li></ul></div>
+</div></section>
+
+<section id="about"><div class="wrap two">
+<div><h2>About Brew &amp; Crumb</h2><p class="lead" style="margin-bottom:0">We opened in 2018 as a six-table coffee counter. Today we are a full café and bakery, but we still do the same thing: make honest food and coffee, and remember your usual order.</p></div>
+<div><div class="mv"><h3>Our mission</h3><p>Serve fresh, fairly priced coffee and bakes in a space where everyone feels welcome.</p></div>
+<div class="mv"><h3>Our vision</h3><p>Be the neighbourhood's favourite place to start the day.</p></div></div>
+</div></section>
+
+<section class="alt" id="services"><div class="wrap">
+<h2>Services</h2><p class="lead">More than a cup of coffee.</p>
+<div class="grid reveal">
+<div class="card"><h3>Dine-in</h3><p>Free Wi-Fi, power sockets and quiet corners for working or studying.</p></div>
+<div class="card"><h3>Takeaway &amp; delivery</h3><p>Order ahead and pick up in 10 minutes, or get it delivered within 5 km.</p></div>
+<div class="card"><h3>Custom cakes</h3><p>Birthday and celebration cakes made to order. Book 3 days ahead.</p></div>
+<div class="card"><h3>Events &amp; catering</h3><p>Host small parties or order bakes for your office meeting.</p></div>
+</div></div></section>
+
+<section id="why"><div class="wrap">
+<h2>Why choose us</h2><p class="lead">Four things we never compromise on.</p>
+<div class="grid reveal">
+<div class="card"><h3>Baked fresh daily</h3><p>Nothing is reheated from yesterday.</p></div>
+<div class="card"><h3>Single-origin beans</h3><p>Roasted in small batches each week.</p></div>
+<div class="card"><h3>Vegetarian kitchen</h3><p>Plenty of vegan and eggless options.</p></div>
+<div class="card"><h3>Friendly baristas</h3><p>We remember your name and your order.</p></div>
+</div></div></section>
+
+<section class="alt" id="products"><div class="wrap">
+<h2>Our menu</h2><p class="lead">A few things people come back for.</p>
+<div class="grid">
+<div class="card"><h3>Coffee</h3><p>Espresso, cappuccino, latte, pour-over and cold brew.</p><span class="tag">From ₹120</span></div>
+<div class="card"><h3>Bakery</h3><p>Croissants, muffins, brownies and fresh sourdough loaves.</p><span class="tag">From ₹90</span></div>
+<div class="card"><h3>Sandwiches &amp; bowls</h3><p>Grilled sandwiches, pasta and salad bowls for lunch.</p><span class="tag">From ₹199</span></div>
+<div class="card"><h3>Cakes</h3><p>Chocolate truffle, red velvet and seasonal fruit cakes.</p><span class="tag">From ₹750 / 500 g</span></div>
+</div></div></section>
+
+<section id="stats"><div class="wrap"><div class="grid">
+<div class="stat"><b data-n="50000">0</b><span>cups served</span></div>
+<div class="stat"><b data-n="8">0</b><span>years open</span></div>
+<div class="stat"><b data-n="30">0</b><span>items baked fresh daily</span></div>
+<div class="stat"><b data-n="4">0</b><span>average Google rating (out of 5)</span></div>
+</div></div></section>
+
+<section class="alt" id="testimonials"><div class="wrap">
+<h2>What our guests say</h2><p class="lead">&nbsp;</p>
+<div class="grid">
+<div class="card"><blockquote>“The croissants are the best in the city, and the staff remember my order.”</blockquote><div class="who">Neha Arora, regular</div></div>
+<div class="card"><blockquote>“My go-to place to study. Good coffee, good Wi-Fi, no rush to leave.”</blockquote><div class="who">Rahul Mehta, student</div></div>
+<div class="card"><blockquote>“They made my daughter's birthday cake exactly as she wanted.”</blockquote><div class="who">Simran Kaur, customer</div></div>
+</div></div></section>
+
+<section id="team"><div class="wrap">
+<h2>Meet the team</h2><p class="lead">The people behind your coffee.</p>
+<div class="grid">
+<div class="card"><div class="av">AS</div><h3>Aman Sethi</h3><p>Founder &amp; Head Barista</p></div>
+<div class="card"><div class="av">PK</div><h3>Priya Khanna</h3><p>Head Baker</p></div>
+<div class="card"><div class="av">DS</div><h3>Davinder Singh</h3><p>Café Manager</p></div>
+<div class="card"><div class="av">MG</div><h3>Meera Gill</h3><p>Events &amp; Catering</p></div>
+</div></div></section>
+
+<section class="alt" id="pricing"><div class="wrap">
+<h2>Membership plans</h2><p class="lead">Save more if you visit often.</p>
+<div class="grid">
+<div class="card"><h3>Starter</h3><div class="price">₹499<small> / month</small></div><ul><li>10% off all drinks</li><li>Free birthday pastry</li></ul><a class="btn" href="#contact">Join now</a></div>
+<div class="card pop"><h3>Regular</h3><div class="price">₹999<small> / month</small></div><ul><li>1 free coffee every weekday</li><li>15% off bakery</li><li>Free Wi-Fi hours</li></ul><a class="btn" href="#contact">Join now</a></div>
+<div class="card"><h3>Work Pass</h3><div class="price">₹2,499<small> / month</small></div><ul><li>Reserved desk</li><li>Unlimited filter coffee</li><li>Meeting corner access</li></ul><a class="btn" href="#contact">Join now</a></div>
+</div></div></section>
+
+<section id="faq"><div class="wrap" style="max-width:820px">
+<h2>Frequently asked questions</h2><p class="lead">&nbsp;</p>
+<details open><summary>What are your opening hours?</summary><p>Every day from 7am to 10pm.</p></details>
+<details><summary>Do you have vegan or eggless options?</summary><p>Yes. We use oat milk and offer eggless cakes and several vegan bakes.</p></details>
+<details><summary>Can I work here with my laptop?</summary><p>Yes. We have free Wi-Fi and power sockets at most tables.</p></details>
+<details><summary>How do I order a custom cake?</summary><p>Fill the form below or call us at least 3 days before you need it.</p></details>
+<details><summary>Do you deliver?</summary><p>Yes, within 5 km of the café. Delivery is free above ₹499.</p></details>
+</div></section>
+
+<section class="alt" id="contact"><div class="wrap two">
+<div><h2>Reserve a table or order a cake</h2><p class="lead">Tell us what you need and we will confirm within a few hours.</p>
+<form id="contactForm" novalidate>
+<label>Name<input name="name" required autocomplete="name"></label>
+<label>Phone<input name="phone" type="tel" required pattern="[0-9+ ]{10,14}" autocomplete="tel"></label>
+<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Request type<select name="type"><option>Table reservation</option><option>Custom cake</option><option>Event / catering</option><option>Other</option></select></label>
+<label>Message<textarea name="msg" rows="3"></textarea></label>
+<button class="btn" type="submit">Send request</button>
+<p class="msg" id="cmsg" role="status"></p></form></div>
+<div><h3>Find us</h3><p class="lead" style="margin-bottom:0">12 Model Town, Ludhiana, Punjab<br>Open daily, 7am–10pm · +91 98765 43210</p>
+<iframe title="Brew &amp; Crumb location" loading="lazy" src="https://www.google.com/maps?q=Ludhiana,Punjab&output=embed"></iframe></div>
+</div></section>
+
+<section class="news"><div class="wrap"><h2>Fresh news from the oven</h2><p style="color:#cfdad6;margin-bottom:18px">New menu items and offers, once a month. No spam.</p>
+<form id="newsForm" novalidate><input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required><button class="btn" type="submit">Subscribe</button></form>
+<p class="msg" id="nmsg" role="status" style="color:#8fe0b0"></p></div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="grid"><div><h3>Brew &amp; Crumb</h3><p>Fresh coffee and bakes, every morning.</p></div>
+<div><h3>Explore</h3><ul><li><a href="#services">Services</a></li><li><a href="#products">Menu</a></li><li><a href="#pricing">Plans</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="#about">About</a></li><li><a href="#team">Team</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+<div><h3>Contact</h3><ul><li>hello@brewandcrumb.example</li><li>+91 98765 43210</li></ul></div></div>
+<p class="copy">© 2026 Brew &amp; Crumb. All rights reserved.</p></div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+$('#menu').onclick=e=>{const o=$('#links').classList.toggle('open');e.target.setAttribute('aria-expanded',o)};
+$('#links').onclick=()=>$('#links').classList.remove('open');
+// frontend-only forms: validate, show confirmation, no data is sent
+function wire(id,out,text){$(id).addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(!f.checkValidity()){$(out).style.color='#b3261e';$(out).textContent='Please fill in all required fields correctly.';f.reportValidity();return}
+ $(out).style.color='';$(out).textContent=text;f.reset()})}
+wire('#contactForm','#cmsg','Thanks! We will call you within one working day.');
+wire('#newsForm','#nmsg','You are subscribed. Check your inbox soon.');
+// scroll animations and counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.n,t0=performance.now();
+ (function tick(t){const p=Math.min((t-t0)/1200,1);el.textContent=Math.round(n*p).toLocaleString('en-IN')+(n>=1000?'+':'');if(p<1)requestAnimationFrame(tick)})(t0);co.unobserve(el)}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>co.observe(el));
+</script>
+</body>
+</html>
