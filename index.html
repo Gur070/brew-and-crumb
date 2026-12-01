@@ -71,7 +71,9 @@ details p{color:var(--mute);margin-top:10px;max-width:70ch}
 form{display:grid;gap:14px}
 label{font-weight:500;font-size:.92rem;display:grid;gap:5px}
 input,textarea,select{font:inherit;padding:12px;border:1px solid #aab4b0;border-radius:var(--r);width:100%;background:#fff}
-.msg{color:#176b3a;font-weight:500;min-height:1.4em}
+.msg{color:#176b3a;font-weight:500;min-height:1.4em}.msg.error{color:#b3261e}
+.news .msg{color:#8fe0b0}.news .msg.error{color:#ffb4ab}
+.head{margin-bottom:32px}.note{font-size:.88rem;color:var(--mute);margin-top:16px}
 .news{background:var(--pine);color:#fff;padding:48px 0}
 .news h2{color:#fff}.news form{grid-template-columns:1fr auto;max-width:520px}
 @media(max-width:520px){.news form{grid-template-columns:1fr}}
@@ -79,15 +81,15 @@ iframe{width:100%;height:320px;border:0;border-radius:var(--r);margin-top:20px}
 footer{background:#0f211d;color:#b9c7c2;padding:48px 0 24px;font-size:.93rem}
 footer h3{color:#fff;font-size:1.05rem}footer ul{list-style:none;padding:0}footer li{margin:6px 0}footer a{text-decoration:none}footer a:hover{color:#fff}
 .copy{border-top:1px solid #2a3f39;margin-top:28px;padding-top:18px;text-align:center}
-.reveal{opacity:0;transform:translateY(14px);transition:.6s}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+.js .reveal{opacity:0;transform:translateY(14px);transition:.6s}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="logo" href="#top">Brew &amp; Crumb</a>
-<button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+<button id="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="links">☰</button>
 <nav aria-label="Main"><ul id="links">
 <li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#products">Menu</a></li><li><a href="#pricing">Plans</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li>
 </ul></nav></div></header>
@@ -97,7 +99,7 @@ footer h3{color:#fff;font-size:1.05rem}footer ul{list-style:none;padding:0}foote
 <div><h1>Fresh coffee. Warm bakes. Your corner café.</h1>
 <p>Brew &amp; Crumb roasts its beans weekly and bakes every morning at 6am. Come in to work, meet friends, or grab something on the way.</p>
 <a class="btn" href="#contact">Reserve a table</a><a class="btn ghost" href="#products">See the menu</a></div>
-<div class="board" role="img" aria-label="Sample menu board"><h3>Today's favourites</h3><ul>
+<div class="board"><h3>Today's favourites</h3><ul>
 <li><span>Cappuccino</span><b>₹160</b></li><li><span>Cold brew</span><b>₹190</b></li><li><span>Butter croissant</span><b>₹120</b></li><li><span>Blueberry muffin</span><b>₹110</b></li><li><span>Paneer sourdough sandwich</span><b>₹240</b></li></ul></div>
 </div></section>
 
@@ -135,19 +137,19 @@ footer h3{color:#fff;font-size:1.05rem}footer ul{list-style:none;padding:0}foote
 </div></div></section>
 
 <section id="stats"><div class="wrap"><div class="grid">
-<div class="stat"><b data-n="50000">0</b><span>cups served</span></div>
-<div class="stat"><b data-n="8">0</b><span>years open</span></div>
-<div class="stat"><b data-n="30">0</b><span>items baked fresh daily</span></div>
-<div class="stat"><b data-n="4">0</b><span>average Google rating (out of 5)</span></div>
-</div></div></section>
+<div class="stat"><b data-n="50000">50,000+</b><span>cups served</span></div>
+<div class="stat"><b data-n="8">8</b><span>years open</span></div>
+<div class="stat"><b data-n="30">30</b><span>items baked fresh daily</span></div>
+<div class="stat"><b data-n="4">4</b><span>average Google rating (out of 5)</span></div>
+</div><p class="note">Sample figures for this demo website.</p></div></section>
 
 <section class="alt" id="testimonials"><div class="wrap">
-<h2>What our guests say</h2><p class="lead">&nbsp;</p>
+<h2 class="head">What our guests say</h2>
 <div class="grid">
 <div class="card"><blockquote>“The croissants are the best in the city, and the staff remember my order.”</blockquote><div class="who">Neha Arora, regular</div></div>
 <div class="card"><blockquote>“My go-to place to study. Good coffee, good Wi-Fi, no rush to leave.”</blockquote><div class="who">Rahul Mehta, student</div></div>
 <div class="card"><blockquote>“They made my daughter's birthday cake exactly as she wanted.”</blockquote><div class="who">Simran Kaur, customer</div></div>
-</div></div></section>
+</div><p class="note">Sample testimonials. These are not from real customers.</p></div></section>
 
 <section id="team"><div class="wrap">
 <h2>Meet the team</h2><p class="lead">The people behind your coffee.</p>
@@ -162,12 +164,12 @@ footer h3{color:#fff;font-size:1.05rem}footer ul{list-style:none;padding:0}foote
 <h2>Membership plans</h2><p class="lead">Save more if you visit often.</p>
 <div class="grid">
 <div class="card"><h3>Starter</h3><div class="price">₹499<small> / month</small></div><ul><li>10% off all drinks</li><li>Free birthday pastry</li></ul><a class="btn" href="#contact">Join now</a></div>
-<div class="card pop"><h3>Regular</h3><div class="price">₹999<small> / month</small></div><ul><li>1 free coffee every weekday</li><li>15% off bakery</li><li>Free Wi-Fi hours</li></ul><a class="btn" href="#contact">Join now</a></div>
+<div class="card pop"><h3>Regular</h3><div class="price">₹999<small> / month</small></div><ul><li>1 free coffee every weekday</li><li>15% off bakery</li></ul><a class="btn" href="#contact">Join now</a></div>
 <div class="card"><h3>Work Pass</h3><div class="price">₹2,499<small> / month</small></div><ul><li>Reserved desk</li><li>Unlimited filter coffee</li><li>Meeting corner access</li></ul><a class="btn" href="#contact">Join now</a></div>
 </div></div></section>
 
 <section id="faq"><div class="wrap" style="max-width:820px">
-<h2>Frequently asked questions</h2><p class="lead">&nbsp;</p>
+<h2 class="head">Frequently asked questions</h2>
 <details open><summary>What are your opening hours?</summary><p>Every day from 7am to 10pm.</p></details>
 <details><summary>Do you have vegan or eggless options?</summary><p>Yes. We use oat milk and offer eggless cakes and several vegan bakes.</p></details>
 <details><summary>Can I work here with my laptop?</summary><p>Yes. We have free Wi-Fi and power sockets at most tables.</p></details>
@@ -176,47 +178,52 @@ footer h3{color:#fff;font-size:1.05rem}footer ul{list-style:none;padding:0}foote
 </div></section>
 
 <section class="alt" id="contact"><div class="wrap two">
-<div><h2>Reserve a table or order a cake</h2><p class="lead">Tell us what you need and we will confirm within a few hours.</p>
+<div><h2>Reserve a table or order a cake</h2><p class="lead">This is a demo form. Nothing you enter is sent.</p>
 <form id="contactForm" novalidate>
-<label>Name<input name="name" required autocomplete="name"></label>
-<label>Phone<input name="phone" type="tel" required pattern="[0-9+ ]{10,14}" autocomplete="tel"></label>
-<label>Email<input name="email" type="email" required autocomplete="email"></label>
+<label>Name<input name="name" required pattern=".*\S.*" title="Enter your name" autocomplete="name"></label>
+<label>Phone<input name="phone" type="tel" required pattern="(\+91 ?)?[0-9]{5} ?[0-9]{5}" title="10-digit number, with or without +91, for example +91 98765 43210" autocomplete="tel"></label>
+<label>Email<input name="email" type="email" required pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" title="For example name@example.com" autocomplete="email"></label>
 <label>Request type<select name="type"><option>Table reservation</option><option>Custom cake</option><option>Event / catering</option><option>Other</option></select></label>
 <label>Message<textarea name="msg" rows="3"></textarea></label>
 <button class="btn" type="submit">Send request</button>
 <p class="msg" id="cmsg" role="status"></p></form></div>
-<div><h3>Find us</h3><p class="lead" style="margin-bottom:0">12 Model Town, Ludhiana, Punjab<br>Open daily, 7am–10pm · +91 98765 43210</p>
-<iframe title="Brew &amp; Crumb location" loading="lazy" src="https://www.google.com/maps?q=Ludhiana,Punjab&output=embed"></iframe></div>
+<div><h3>Find us</h3><p class="lead" style="margin-bottom:0">12 Model Town, Ludhiana, Punjab<br>Open daily, 7am–10pm · <a href="tel:+919876543210">+91 98765 43210</a></p>
+<p class="note">Sample address and contact details. The map location is for illustration.</p>
+<iframe title="Brew &amp; Crumb location" loading="lazy" src="https://www.google.com/maps?q=12+Model+Town,+Ludhiana,+Punjab&output=embed"></iframe></div>
 </div></section>
 
-<section class="news"><div class="wrap"><h2>Fresh news from the oven</h2><p style="color:#cfdad6;margin-bottom:18px">New menu items and offers, once a month. No spam.</p>
-<form id="newsForm" novalidate><input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required><button class="btn" type="submit">Subscribe</button></form>
-<p class="msg" id="nmsg" role="status" style="color:#8fe0b0"></p></div></section>
+<section class="news"><div class="wrap"><h2>Fresh news from the oven</h2><p style="color:#cfdad6;margin-bottom:18px">New menu items and offers, once a month. (Demo form: no email is collected.)</p>
+<form id="newsForm" novalidate><input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" title="For example name@example.com"><button class="btn" type="submit">Subscribe</button></form>
+<p class="msg" id="nmsg" role="status"></p></div></section>
 </main>
 
 <footer><div class="wrap">
 <div class="grid"><div><h3>Brew &amp; Crumb</h3><p>Fresh coffee and bakes, every morning.</p></div>
 <div><h3>Explore</h3><ul><li><a href="#services">Services</a></li><li><a href="#products">Menu</a></li><li><a href="#pricing">Plans</a></li></ul></div>
 <div><h3>Company</h3><ul><li><a href="#about">About</a></li><li><a href="#team">Team</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-<div><h3>Contact</h3><ul><li>hello@brewandcrumb.example</li><li>+91 98765 43210</li></ul></div></div>
+<div><h3>Contact</h3><ul><li><a href="mailto:hello@brewandcrumb.example">hello@brewandcrumb.example</a></li><li><a href="tel:+919876543210">+91 98765 43210</a></li></ul></div></div>
 <p class="copy">© 2026 Brew &amp; Crumb. All rights reserved.</p></div></footer>
 
 <script>
+document.documentElement.classList.add('js');
 const $=s=>document.querySelector(s);
-$('#menu').onclick=e=>{const o=$('#links').classList.toggle('open');e.target.setAttribute('aria-expanded',o)};
-$('#links').onclick=()=>$('#links').classList.remove('open');
+$('#menu').onclick=e=>{const o=$('#links').classList.toggle('open');const b=e.currentTarget;b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close navigation':'Open navigation')};
+$('#links').onclick=e=>{if(!e.target.closest('a'))return;$('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');$('#menu').setAttribute('aria-label','Open navigation')};
 // frontend-only forms: validate, show confirmation, no data is sent
 function wire(id,out,text){$(id).addEventListener('submit',e=>{e.preventDefault();const f=e.target;
- if(!f.checkValidity()){$(out).style.color='#b3261e';$(out).textContent='Please fill in all required fields correctly.';f.reportValidity();return}
- $(out).style.color='';$(out).textContent=text;f.reset()})}
-wire('#contactForm','#cmsg','Thanks! We will call you within one working day.');
-wire('#newsForm','#nmsg','You are subscribed. Check your inbox soon.');
+ if(!f.checkValidity()){$(out).classList.add('error');$(out).textContent='Please fill in all required fields correctly.';f.reportValidity();return}
+ $(out).classList.remove('error');$(out).textContent=text;f.reset()})}
+wire('#contactForm','#cmsg','Demo only: your details were not sent.');
+wire('#newsForm','#nmsg','Demo only: you have not been subscribed.');
 // scroll animations and counters
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target)}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// counters run only when the visitor has not asked for reduced motion
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,n=+el.dataset.n,t0=performance.now();
  (function tick(t){const p=Math.min((t-t0)/1200,1);el.textContent=Math.round(n*p).toLocaleString('en-IN')+(n>=1000?'+':'');if(p<1)requestAnimationFrame(tick)})(t0);co.unobserve(el)}),{threshold:.6});
 document.querySelectorAll('[data-n]').forEach(el=>co.observe(el));
+}
 </script>
 </body>
 </html>
